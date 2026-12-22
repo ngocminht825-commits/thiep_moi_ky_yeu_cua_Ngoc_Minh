@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kỷ yếu của Trương Ngọc Minh | Thiệp mời Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-pink-1: #fff5f8;
+      --bg-pink-2: #ffe3ec;
+      --rose-main: #e87a9c;
+      --rose-deep: #b84a6e;
+      --rose-soft: #ffd6e4;
+      --text-ink: #4a2c38;
+      --text-muted: #7c5665;
+      --card-bg: rgba(255, 255, 255, 0.92);
+      --border-pink: #f6bfd1;
+      --shadow-soft: 0 12px 32px rgba(214, 112, 148, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Nunito", system-ui, -apple-system, sans-serif;
+      color: var(--text-ink);
+      min-height: 100vh;
+      background-color: var(--bg-pink-1);
+      background-image: repeating-linear-gradient(
+        90deg,
+        #fff7fa 0px,
+        #fff7fa 32px,
+        #ffe7f0 32px,
+        #ffe7f0 64px
+      );
+      padding: 28px 16px 64px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(8px);
+      border: 2px solid var(--border-pink);
+      border-radius: 28px;
+      box-shadow: var(--shadow-soft);
+      padding: 28px 26px;
+      margin-bottom: 24px;
+      position: relative;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 40px 24px 34px;
+      background: linear-gradient(180deg, #fffdfd 0%, #ffeef4 100%);
+    }
+
+    .ribbon-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--rose-soft);
+      color: var(--rose-deep);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 6px 16px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+    }
+
+    .hero-script {
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(3.1rem, 8vw, 4.6rem);
+      color: var(--rose-deep);
+      line-height: 1.05;
+      font-weight: 400;
+    }
+
+    .hero-sub {
+      font-size: clamp(1.3rem, 3.6vw, 1.85rem);
+      font-weight: 800;
+      color: var(--text-ink);
+      margin-top: 2px;
+    }
+
+    .hero-hearts {
+      margin: 12px 0 18px;
+      font-size: 1.25rem;
+      letter-spacing: 6px;
+      color: var(--rose-main);
+    }
+
+    .location-pill {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1.5px solid var(--border-pink);
+      border-radius: 18px;
+      padding: 12px 20px;
+      font-weight: 700;
+      color: var(--text-ink);
+      box-shadow: 0 6px 16px rgba(232, 122, 156, 0.12);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--rose-deep);
+      margin-bottom: 10px;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+
+    /* Math puzzle */
+    .puzzle-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    .puzzle-box {
+      background: #fff8fb;
+      border: 1.5px dashed #f0a8c0;
+      border-radius: 20px;
+      padding: 16px;
+    }
+
+    .puzzle-box h3 {
+      font-size: 1rem;
+      color: var(--rose-deep);
+      margin-bottom: 6px;
+    }
+
+    .puzzle-box p {
+      font-size: 0.92rem;
+      line-height: 1.55;
+      margin-bottom: 12px;
+      color: var(--text-ink);
+    }
+
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .input-row label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    input[type="number"],
+    input[type="text"],
+    input[type="tel"],
+    select,
+    textarea {
+      width: 100%;
+      border: 1.5px solid var(--border-pink);
+      border-radius: 14px;
+      padding: 10px 13px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      color: var(--text-ink);
+      background: #fff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .input-row input[type="number"] {
+      width: 84px;
+      text-align: center;
+      padding: 8px 10px;
+      font-weight: 700;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--rose-main);
+      box-shadow: 0 0 0 3px rgba(232, 122, 156, 0.18);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    button {
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.94rem;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 20px;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #f08cb0, #d85c87);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(216, 92, 135, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #e77aa2, #c84b77);
+    }
+
+    .btn-soft {
+      background: var(--rose-soft);
+      color: var(--rose-deep);
+    }
+
+    .btn-soft:hover {
+      background: #ffc3d8;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--rose-deep);
+      border: 1.5px solid var(--border-pink);
+    }
+
+    .btn-danger-soft {
+      background: #ffe8ee;
+      color: #a83258;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+    }
+
+    .feedback {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: none;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .feedback.err {
+      background: #fff0f3;
+      border: 1.5px solid #f3a4ba;
+      color: #a83258;
+    }
+
+    .feedback.ok {
+      background: #eefaf2;
+      border: 1.5px solid #8fd1a8;
+      color: #1f6b3e;
+    }
+
+    .unlocked-banner {
+      display: none;
+      margin-top: 16px;
+      background: linear-gradient(135deg, #ffe6f0, #fff6fa);
+      border: 2px solid var(--rose-main);
+      border-radius: 22px;
+      padding: 20px;
+      text-align: center;
+      animation: popIn 0.4s ease;
+    }
+
+    .unlocked-banner.show {
+      display: block;
+    }
+
+    .unlocked-time {
+      font-size: clamp(1.35rem, 4vw, 1.9rem);
+      font-weight: 800;
+      color: var(--rose-deep);
+      margin: 6px 0;
+    }
+
+    .hint-box {
+      display: none;
+      margin-top: 14px;
+      background: #fffdfd;
+      border: 1.5px solid var(--border-pink);
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--text-muted);
+    }
+
+    .hint-box.show {
+      display: block;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.92); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Thank you */
+    .letter {
+      background: linear-gradient(180deg, #fff9fb 0%, #fff 100%);
+      border-left: 5px solid var(--rose-main);
+      border-radius: 18px;
+      padding: 20px 22px;
+      line-height: 1.75;
+      font-size: 1rem;
+    }
+
+    .letter p + p {
+      margin-top: 10px;
+    }
+
+    .sign {
+      margin-top: 12px;
+      font-family: "Great Vibes", cursive;
+      font-size: 2rem;
+      color: var(--rose-deep);
+    }
+
+    /* RSVP form */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--text-ink);
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    /* Summary table */
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-chip {
+      background: #fff4f8;
+      border: 1.5px solid var(--border-pink);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--rose-deep);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 18px;
+      border: 1.5px solid var(--border-pink);
+      background: #fff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 580px;
+      font-size: 0.92rem;
+    }
+
+    th {
+      background: #ffe8f0;
+      color: var(--rose-deep);
+      font-weight: 800;
+      text-align: left;
+      padding: 12px 14px;
+    }
+
+    td {
+      padding: 12px 14px;
+      border-top: 1px solid #fbe0e9;
+      vertical-align: top;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .badge-yes {
+      background: #e7f8ee;
+      color: #1f6b3e;
+    }
+
+    .badge-maybe {
+      background: #fff6e0;
+      color: #9a6700;
+    }
+
+    .badge-no {
+      background: #ffe8ee;
+      color: #a83258;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Official Poster Section at Bottom */
+    .poster-section {
+      text-align: center;
+      background: linear-gradient(180deg, #fffdfd 0%, #ffeef4 100%);
+    }
+
+    .poster-frame {
+      position: relative;
+      display: inline-block;
+      max-width: 440px;
+      width: 100%;
+      margin: 8px auto 16px;
+      padding: 12px;
+      border-radius: 26px;
+      background: #ffffff;
+      border: 3px solid #f5b6cb;
+      box-shadow: 0 16px 36px rgba(214, 112, 148, 0.22);
+    }
+
+    .poster-ribbon {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, #f395b6, #d95f8a);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 5px 16px;
+      border-radius: 999px;
+      box-shadow: 0 6px 14px rgba(217, 95, 138, 0.25);
+      white-space: nowrap;
+      z-index: 2;
+    }
+
+    .poster-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 18px;
+      cursor: zoom-in;
+      transition: transform 0.25s ease;
+    }
+
+    .poster-img:hover {
+      transform: scale(1.015);
+    }
+
+    .poster-fallback {
+      display: none;
+      padding: 44px 20px;
+      border-radius: 18px;
+      background: repeating-linear-gradient(
+        90deg,
+        #fff7fa 0px,
+        #fff7fa 24px,
+        #ffe7f0 24px,
+        #ffe7f0 48px
+      );
+      border: 2px dashed #f0a8c0;
+      color: var(--text-ink);
+    }
+
+    .poster-fallback.show {
+      display: block;
+    }
+
+    .poster-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(58, 24, 38, 0.78);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1200;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      position: relative;
+      max-width: 560px;
+      width: 100%;
+      background: #fff;
+      padding: 12px;
+      border-radius: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .lightbox-inner img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 16px;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -12px;
+      right: -12px;
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border-radius: 50%;
+      background: var(--rose-deep);
+      color: #fff;
+      font-size: 1.1rem;
+      line-height: 38px;
+      text-align: center;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 10px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <main class="container">
+    <!-- 1. HERO -->
+    <section class="card hero">
+      <div class="ribbon-tag">🎀 #YEARBOOK · THIỆP MỜI ONLINE 🎀</div>
+      <h1 class="hero-script">Kỷ yếu</h1>
+      <p class="hero-sub">Của Trương Ngọc Minh</p>
+      <div class="hero-hearts">♡ ✿ ♡</div>
+      <div class="location-pill">
+        <span>📍 Địa điểm:</span>
+        <span>Trường TH-THCS-THPT Văn Lang</span>
+      </div>
+    </section>
+
+    <!-- 2. MATH PUZZLE -->
+    <section class="card">
+      <h2 class="section-title">🧩 Giải mã thời gian tham dự</h2>
+      <p class="section-desc">
+        Trước khi lưu lịch, hãy giải 4 hàm số nhỏ xinh dưới đây để mở khóa <strong>Ngày / Tháng / Năm</strong> và <strong>Khung giờ</strong> chụp kỷ yếu cùng Minh nhé!
+      </p>
+
+      <div class="puzzle-grid">
+        <div class="puzzle-box">
+          <h3>1. Ngày &amp; Tháng (D / M)</h3>
+          <p>
+            Cho <strong>f(x) = x² − 2x + 2</strong>.<br />
+            • D là x để f(x) đạt GTNN.<br />
+            • M là GTNN đó của f(x).
+          </p>
+          <div class="input-row">
+            <label for="ans-d">D =</label>
+            <input type="number" id="ans-d" placeholder="?" />
+            <label for="ans-m">M =</label>
+            <input type="number" id="ans-m" placeholder="?" />
+          </div>
+        </div>
+
+        <div class="puzzle-box">
+          <h3>2. Năm (Y)</h3>
+          <p>
+            Cho <strong>g(x) = 2000 + 3x</strong>.<br />
+            • Y = g(9).
+          </p>
+          <div class="input-row">
+            <label for="ans-y">Y =</label>
+            <input type="number" id="ans-y" style="width: 112px;" placeholder="?" />
+          </div>
+        </div>
+
+        <div class="puzzle-box">
+          <h3>3. Giờ bắt đầu (H₁ : m₁)</h3>
+          <p>
+            Cho <strong>h(x) = 2x + 4</strong>.<br />
+            • H₁ là nghiệm của h(x) = 24.<br />
+            • m₁ = h(−2).
+          </p>
+          <div class="input-row">
+            <label for="ans-h1">H₁ =</label>
+            <input type="number" id="ans-h1" placeholder="?" />
+            <label for="ans-m1">m₁ =</label>
+            <input type="number" id="ans-m1" placeholder="?" />
+          </div>
+        </div>
+
+        <div class="puzzle-box">
+          <h3>4. Giờ kết thúc (H₂ : m₂)</h3>
+          <p>
+            Cho <strong>k(x) = 3x − 3</strong>.<br />
+            • H₂ là nghiệm của k(x) = 30.<br />
+            • m₂ = k(11).
+          </p>
+          <div class="input-row">
+            <label for="ans-h2">H₂ =</label>
+            <input type="number" id="ans-h2" placeholder="?" />
+            <label for="ans-m2">m₂ =</label>
+            <input type="number" id="ans-m2" placeholder="?" />
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn-primary" id="btn-check">✨ Mở khóa thời gian</button>
+        <button type="button" class="btn-soft" id="btn-hint">💡 Gợi ý / Xem đáp án</button>
+        <button type="button" class="btn-outline" id="btn-autofill">⚡ Điền nhanh đáp án</button>
+      </div>
+
+      <div id="puzzle-feedback" class="feedback"></div>
+
+      <div id="hint-box" class="hint-box">
+        <strong>Gợi ý giải nhanh:</strong><br />
+        • f(x) = (x − 1)² + 1 ≥ 1 ⇒ D = 1, M = 1.<br />
+        • g(9) = 2000 + 27 = 2027 ⇒ Y = 2027.<br />
+        • 2x + 4 = 24 ⇒ H₁ = 10; h(−2) = 0 ⇒ m₁ = 0.<br />
+        • 3x − 3 = 30 ⇒ H₂ = 11; k(11) = 30 ⇒ m₂ = 30.
+      </div>
+
+      <div id="unlocked-banner" class="unlocked-banner">
+        <div>🎉 Giải mã thành công! Hẹn gặp bạn tại kỷ yếu:</div>
+        <div class="unlocked-time">Ngày 1/1/2027 · 10h00 – 11h30</div>
+        <div style="font-size: 0.92rem; color: var(--text-muted);">
+          📍 Trường TH-THCS-THPT Văn Lang
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. THANK YOU -->
+    <section class="card">
+      <h2 class="section-title">💌 Lời cảm ơn gửi đến bạn</h2>
+      <div class="letter">
+        <p>
+          Cảm ơn cậu vì đã dành thời gian, tình cảm và những cái ôm thật ấm để đồng hành cùng tớ suốt chặng đường thanh xuân rực rỡ này.
+        </p>
+        <p>
+          Buổi chụp kỷ yếu sẽ trọn vẹn và đáng nhớ hơn rất nhiều nếu có nụ cười của cậu trong khung hình. Đừng quên điền thông tin bên dưới để tớ canh giờ đón nhé!
+        </p>
+        <div class="sign">Trương Ngọc Minh</div>
+      </div>
+    </section>
+
+    <!-- 4. RSVP FORM -->
+    <section class="card">
+      <h2 class="section-title">📝 Xác nhận tham dự</h2>
+      <p class="section-desc">
+        Điền thông tin của bạn để tổng hợp vào danh sách khách mời ngay bên dưới (tự lưu trên trình duyệt của bạn).
+      </p>
+
+      <form id="rsvp-form">
+        <div class="form-grid">
+          <div class="field">
+            <label for="guest-name">Họ và tên *</label>
+            <input type="text" id="guest-name" required placeholder="VD: Nguyễn Bảo Ngọc" />
+          </div>
+
+          <div class="field">
+            <label for="guest-relation">Mối quan hệ / Lớp</label>
+            <input type="text" id="guest-relation" placeholder="VD: Bạn cùng lớp 12A" />
+          </div>
+
+          <div class="field">
+            <label for="guest-status">Trạng thái tham dự *</label>
+            <select id="guest-status" required>
+              <option value="Sẽ tham gia">💖 Sẽ tham gia</option>
+              <option value="Có thể tới">🌷 Có thể tới</option>
+              <option value="Bận không thể tới">💌 Bận không thể tới</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="guest-count">Số người đi cùng</label>
+            <input type="number" id="guest-count" min="0" max="10" value="0" />
+          </div>
+
+          <div class="field">
+            <label for="guest-phone">Số điện thoại / Zalo (tuỳ chọn)</label>
+            <input type="tel" id="guest-phone" placeholder="VD: 09xx xxx xxx" />
+          </div>
+
+          <div class="field full">
+            <label for="guest-wish">Lời nhắn / Chúc mừng</label>
+            <textarea id="guest-wish" rows="2" placeholder="Gửi vài dòng cho Minh nha..."></textarea>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn-primary">🌸 Gửi xác nhận</button>
+        </div>
+      </form>
+      <div id="rsvp-feedback" class="feedback"></div>
+    </section>
+
+    <!-- 5. ATTENDEE SUMMARY -->
+    <section class="card">
+      <h2 class="section-title">📋 Tổng hợp danh sách tham dự</h2>
+
+      <div class="stats-bar" id="stats-bar"></div>
+
+      <div class="btn-row" style="margin-top: 0; margin-bottom: 16px;">
+        <button type="button" class="btn-soft" id="btn-copy">📋 Copy danh sách</button>
+        <button type="button" class="btn-outline" id="btn-clear-all">🗑️ Xóa tất cả</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Họ tên</th>
+              <th>Quan hệ / Lớp</th>
+              <th>Trạng thái</th>
+              <th>Đi cùng</th>
+              <th>Lời nhắn</th>
+              <th>Xóa</th>
+            </tr>
+          </thead>
+          <tbody id="guest-tbody"></tbody>
+        </table>
+      </div>
+      <div id="copy-feedback" class="feedback"></div>
+    </section>
+
+    <!-- 6. OFFICIAL POSTER AT BOTTOM -->
+    <section class="card poster-section">
+      <h2 class="section-title" style="justify-content: center;">🖼️ Poster Kỷ yếu chính thức</h2>
+      <p class="section-desc" style="margin-bottom: 12px;">
+        Bấm vào poster để phóng to xem chi tiết nhé!
+      </p>
+
+      <div class="poster-frame">
+        <div class="poster-ribbon">🎀 KỶ YẾU · NGỌC MINH 🎀</div>
+        <img
+          id="poster-img"
+          class="poster-img"
+          src="Pink From Miss to Mrs Bachelorette Weekend Hen Party Invitation_2.jpg"
+          alt="Poster Kỷ yếu của Trương Ngọc Minh"
+        />
+        <div id="poster-fallback" class="poster-fallback">
+          <div style="font-size: 2rem; margin-bottom: 8px;">🌸</div>
+          <div style="font-weight: 800; color: var(--rose-deep); margin-bottom: 6px;">
+            Kỷ yếu của Trương Ngọc Minh
+          </div>
+          <div style="font-size: 0.9rem; color: var(--text-muted);">
+            Ngày 1/1/2027 · 10h00–11h30<br />
+            Trường TH-THCS-THPT Văn Lang
+          </div>
+        </div>
+      </div>
+
+      <div class="poster-actions">
+        <button type="button" class="btn-soft" id="btn-zoom-poster">🔍 Phóng to poster</button>
+        <label class="btn-outline" for="poster-upload" style="cursor: pointer; border-radius: 999px; padding: 11px 20px; font-weight: 800; font-size: 0.94rem;">
+          📤 Chọn ảnh poster từ máy
+        </label>
+        <input type="file" id="poster-upload" accept="image/*" style="display: none;" />
+      </div>
+    </section>
+
+    <footer>#yearbook · Trương Ngọc Minh · 2027</footer>
+  </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Đóng">✕</button>
+      <img id="lightbox-img" src="" alt="Poster phóng to" />
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "kyyeu_ngocminh_guests_v1";
+    const DEFAULT_GUESTS = [
+      {
+        id: "sample-1",
+        name: "Nguyễn Bảo Ngọc",
+        relation: "Chi đoàn 11A",
+        status: "Sẽ tham gia",
+        count: 1,
+        phone: "",
+        wish: "Hẹn gặp Minh 10h sáng mùng 1 nhé!"
+      },
+      {
+        id: "sample-2",
+        name: "Vũ Diệu Hạnh",
+        relation: "Bạn thân",
+        status: "Có thể tới",
+        count: 0,
+        phone: "",
+        wish: "Chúc Minh bộ ảnh kỷ yếu thật rực rỡ!"
+      }
+    ];
+
+    // Confetti
+    const canvas = document.getElementById("confetti-canvas");
+    const ctx = canvas.getContext("2d");
+    let confettiPieces = [];
+    let confettiAnimId = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function launchConfetti() {
+      const colors = ["#ff8fb3", "#ffd1e0", "#f46b9a", "#ffe999", "#c8f0d8", "#ffffff"];
+      confettiPieces = Array.from({ length: 120 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * canvas.height * 0.4,
+        w: 7 + Math.random() * 7,
+        h: 5 + Math.random() * 6,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vy: 2.2 + Math.random() * 3.8,
+        vx: (Math.random() - 0.5) * 2.8,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.16
+      }));
+
+      if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+      const start = performance.now();
+
+      function tick(now) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        confettiPieces.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        confettiPieces = confettiPieces.filter((p) => p.y < canvas.height + 30);
+        if (now - start < 3600 && confettiPieces.length > 0) {
+          confettiAnimId = requestAnimationFrame(tick);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      confettiAnimId = requestAnimationFrame(tick);
+    }
+
+    // Puzzle logic
+    const puzzleFeedback = document.getElementById("puzzle-feedback");
+    const unlockedBanner = document.getElementById("unlocked-banner");
+    const hintBox = document.getElementById("hint-box");
+
+    function showFeedback(el, type, text) {
+      el.className = `feedback show ${type}`;
+      el.textContent = text;
+    }
+
+    document.getElementById("btn-hint").addEventListener("click", () => {
+      hintBox.classList.toggle("show");
+    });
+
+    document.getElementById("btn-autofill").addEventListener("click", () => {
+      document.getElementById("ans-d").value = 1;
+      document.getElementById("ans-m").value = 1;
+      document.getElementById("ans-y").value = 2027;
+      document.getElementById("ans-h1").value = 10;
+      document.getElementById("ans-m1").value = 0;
+      document.getElementById("ans-h2").value = 11;
+      document.getElementById("ans-m2").value = 30;
+      puzzleFeedback.className = "feedback";
+    });
+
+    document.getElementById("btn-check").addEventListener("click", () => {
+      const vals = {
+        d: Number(document.getElementById("ans-d").value),
+        m: Number(document.getElementById("ans-m").value),
+        y: Number(document.getElementById("ans-y").value),
+        h1: Number(document.getElementById("ans-h1").value),
+        m1: Number(document.getElementById("ans-m1").value),
+        h2: Number(document.getElementById("ans-h2").value),
+        m2: Number(document.getElementById("ans-m2").value)
+      };
+
+      const rawInputs = [
+        "ans-d", "ans-m", "ans-y", "ans-h1", "ans-m1", "ans-h2", "ans-m2"
+      ].map((id) => document.getElementById(id).value.trim());
+
+      if (rawInputs.some((v) => v === "")) {
+        unlockedBanner.classList.remove("show");
+        showFeedback(puzzleFeedback, "err", "Bạn nhớ điền đủ cả 4 phần hàm số trước khi mở khóa nhé!");
+        return;
+      }
+
+      const ok =
+        vals.d === 1 &&
+        vals.m === 1 &&
+        vals.y === 2027 &&
+        vals.h1 === 10 &&
+        vals.m1 === 0 &&
+        vals.h2 === 11 &&
+        vals.m2 === 30;
+
+      if (ok) {
+        showFeedback(puzzleFeedback, "ok", "Chính xác tuyệt đối! Thời gian đã được mở khóa.");
+        unlockedBanner.classList.add("show");
+        launchConfetti();
+      } else {
+        unlockedBanner.classList.remove("show");
+        showFeedback(puzzleFeedback, "err", "Chưa đúng hẳn rồi, thử bấm 'Gợi ý / Xem đáp án' xem nhé!");
+      }
+    });
+
+    // Guests storage & render
+    function loadGuests() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw === null) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_GUESTS));
+          return [...DEFAULT_GUESTS];
+        }
+        return JSON.parse(raw);
+      } catch {
+        return [...DEFAULT_GUESTS];
+      }
+    }
+
+    function saveGuests(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
+    let guests = loadGuests();
+    let confirmClearTimer = null;
+    let clearArmed = false;
+
+    function badgeClass(status) {
+      if (status === "Sẽ tham gia") return "badge badge-yes";
+      if (status === "Có thể tới") return "badge badge-maybe";
+      return "badge badge-no";
+    }
+
+    function renderGuests() {
+      const tbody = document.getElementById("guest-tbody");
+      const statsBar = document.getElementById("stats-bar");
+
+      const yesCount = guests.filter((g) => g.status === "Sẽ tham gia").length;
+      const maybeCount = guests.filter((g) => g.status === "Có thể tới").length;
+      const noCount = guests.filter((g) => g.status === "Bận không thể tới").length;
+      const totalPeople = guests
+        .filter((g) => g.status !== "Bận không thể tới")
+        .reduce((sum, g) => sum + 1 + (Number(g.count) || 0), 0);
+
+      statsBar.innerHTML = `
+        <span class="stat-chip">💖 Sẽ tham gia: ${yesCount}</span>
+        <span class="stat-chip">🌷 Có thể tới: ${maybeCount}</span>
+        <span class="stat-chip">💌 Bận: ${noCount}</span>
+        <span class="stat-chip">👥 Tổng lượt dự kiến: ${totalPeople}</span>
+      `;
+
+      if (guests.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="empty-state">Chưa có ai xác nhận tham gia. Hãy là người đầu tiên nhé! 💕</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = guests
+        .map((g, idx) => {
+          const esc = (s) =>
+            String(s || "")
+              .replace(/&/g, "&amp;")
+              .replace(/</g, "&lt;")
+              .replace(/>/g, "&gt;");
+          return `
+            <tr>
+              <td>${idx + 1}</td>
+              <td><strong>${esc(g.name)}</strong></td>
+              <td>${esc(g.relation || "—")}</td>
+              <td><span class="${badgeClass(g.status)}">${esc(g.status)}</span></td>
+              <td>+${Number(g.count) || 0}</td>
+              <td>${esc(g.wish || "—")}</td>
+              <td><button type="button" class="btn-danger-soft" data-id="${esc(g.id)}">Xóa</button></td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    document.getElementById("rsvp-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("guest-name").value.trim();
+      const relation = document.getElementById("guest-relation").value.trim();
+      const status = document.getElementById("guest-status").value;
+      const count = Math.max(0, Number(document.getElementById("guest-count").value) || 0);
+      const phone = document.getElementById("guest-phone").value.trim();
+      const wish = document.getElementById("guest-wish").value.trim();
+
+      if (!name) return;
+
+      guests.unshift({
+        id: "g-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+        name,
+        relation,
+        status,
+        count,
+        phone,
+        wish
+      });
+      saveGuests(guests);
+      renderGuests();
+      e.target.reset();
+      document.getElementById("guest-count").value = 0;
+
+      showFeedback(
+        document.getElementById("rsvp-feedback"),
+        "ok",
+        `Đã ghi nhận xác nhận của ${name}! Hẹn gặp bạn ngày 1/1/2027 nhé 💕`
+      );
+    });
+
+    document.getElementById("guest-tbody").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-id]");
+      if (!btn) return;
+      const id = btn.getAttribute("data-id");
+      guests = guests.filter((g) => g.id !== id);
+      saveGuests(guests);
+      renderGuests();
+    });
+
+    const btnClearAll = document.getElementById("btn-clear-all");
+    btnClearAll.addEventListener("click", () => {
+      if (!clearArmed) {
+        clearArmed = true;
+        btnClearAll.textContent = "⚠️ Nhấn lần nữa để xóa hết";
+        clearTimeout(confirmClearTimer);
+        confirmClearTimer = setTimeout(() => {
+          clearArmed = false;
+          btnClearAll.textContent = "🗑️ Xóa tất cả";
+        }, 3500);
+        return;
+      }
+      clearArmed = false;
+      clearTimeout(confirmClearTimer);
+      btnClearAll.textContent = "🗑️ Xóa tất cả";
+      guests = [];
+      saveGuests(guests);
+      renderGuests();
+      showFeedback(document.getElementById("copy-feedback"), "ok", "Đã xóa toàn bộ danh sách.");
+    });
+
+    document.getElementById("btn-copy").addEventListener("click", async () => {
+      const lines = [
+        "DANH SÁCH KHÁCH MỜI KỶ YẾU - TRƯƠNG NGỌC MINH (1/1/2027, 10h00-11h30)",
+        ...guests.map(
+          (g, i) =>
+            `${i + 1}. ${g.name} (${g.relation || "Khách"}) - ${g.status} (+${g.count || 0})${
+              g.wish ? ` | "${g.wish}"` : ""
+            }`
+        )
+      ];
+      const text = lines.join("\n");
+      try {
+        await navigator.clipboard.writeText(text);
+        showFeedback(document.getElementById("copy-feedback"), "ok", "Đã copy danh sách vào clipboard!");
+      } catch {
+        showFeedback(document.getElementById("copy-feedback"), "err", "Không thể tự copy trên trình duyệt này.");
+      }
+    });
+
+    // Poster & Lightbox
+    const posterImg = document.getElementById("poster-img");
+    const posterFallback = document.getElementById("poster-fallback");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+
+    posterImg.addEventListener("error", () => {
+      posterImg.style.display = "none";
+      posterFallback.classList.add("show");
+    });
+
+    function openLightbox() {
+      if (posterImg.style.display === "none") return;
+      lightboxImg.src = posterImg.src;
+      lightbox.classList.add("open");
+      lightbox.setAttribute("aria-hidden", "false");
+    }
+
+    posterImg.addEventListener("click", openLightbox);
+    document.getElementById("btn-zoom-poster").addEventListener("click", openLightbox);
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      lightbox.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.getElementById("poster-upload").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      posterImg.src = url;
+      posterImg.style.display = "block";
+      posterFallback.classList.remove("show");
+    });
+
+    renderGuests();
+  </script>
+</body>
+</html>
